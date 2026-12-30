@@ -1,0 +1,176 @@
+:root {
+    --bg-main: #05384f;
+    --bg-header: #013148;
+    --accent: #00ffc9;
+    --gold: #f5d84e;
+    --white: #ffffff;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--white);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    .main{
+        display: flex;
+        flex-flow: column;
+        gap: 12px;
+        .header-row {
+            background: linear-gradient(
+                120deg,
+                #013148,
+                #006083,
+                #013148
+            );
+            display: flex;
+            padding: 0.8em;
+            border: 1px solid rgba(0, 255, 201, 0.08);
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            margin-top: 10px;
+            justify-content: space-between;
+            color: white;
+            .info_box-row{
+                display: flex;
+                align-items:flex-start;
+                gap: 2em;
+                align-items: center;
+                .logo-frame{
+                    max-width: 100px;
+                    img {
+                        width: 100px;
+                        border-radius: 15px;
+                    }
+                }
+                .name_box-column{
+                    display: flex;
+                    flex-flow: column;
+                    h1{
+                        margin:0px;
+                        font-size: 48px;
+                    }
+                    p{
+                        color: var(--accent);
+                        margin:0px;
+                        font-weight: 600;
+                    }
+                }
+            }
+            .time_box-row{
+                display: flex;
+                font-size: large;
+                font-weight: bolder;
+                align-items: center;
+                gap: 50px;
+                .time_HM {
+                    display: flex;
+                    flex-flow: row;
+                    gap: 10px;
+                    .clock-box{
+                        display: flex;
+                        align-items: end;
+                        #clock{
+                            display: flex;
+                            justify-content: end;
+                            font-family: 'Boldonse';
+                            font-size: 54px;
+                            font-variant-numeric: tabular-nums;
+                            letter-spacing: 5px ;
+                            margin: 0%;
+                            width: 5ch;
+                            flex-shrink: 0;
+                            text-shadow:
+                                0 0 5px rgba(255,255,255,0.7),
+                                0 0 15px rgba(0,255,201,0.3);
+                        }   
+                    }                 
+                    .sec_info-column {
+                    display: flex;
+                    flex-flow: column;
+                    gap: 0px;
+                    justify-content: center;
+                    flex-shrink: 0;
+                    width: 45px;
+                    #seconds {
+                        font-size: 48px;
+                        margin: 0px;
+                        font-weight: 1000;
+                        color: var(--gold);
+                        width: 100%;
+                        font-variant-numeric: tabular-nums;
+                        text-align: center;
+                    }
+                    #timezone {
+                        margin: 0px;
+                        font-size: 20px;
+                    }
+                }
+                }
+                .date-column {
+                    display: flex;
+                    flex-flow: column;
+                    font-size: 24px;
+                    white-space: nowrap;
+                    time {
+                        margin: 0px;
+                    }
+                    #hijri-date{
+                        color: aqua;
+                    }
+                }
+            }
+        }
+        .content {
+            .container {
+                display: flex;
+                flex-flow:row ;
+                gap: 12px;
+                align-items: stretch;
+                .slideshow-box {
+                    background: linear-gradient(
+                    120deg,
+                    #013148,
+                    #006083,
+                    #013148
+                    );
+                    overflow: hidden;
+                    position: relative;
+                    flex: 7;
+                    border-radius: 12px;
+                    min-width: 0; height: 720px;
+                    img {
+                        object-fit: cover;
+                        border-radius: 20px 0px 0px 20px;
+                        width: 1350px; height: 720px;
+                        opacity: 1;
+                        transform: translateX(0);
+                        transition: transform 0.8s ease-in-out;
+                    }
+                    img.fade-out {
+                        opacity: 0;
+                    }
+                }
+                .info-box{
+                    display: flex;
+                    flex-flow: row;
+                    flex: 3;
+                    background-color: #ffffff;
+                    border-radius: 12px;
+                    padding: 20px;
+                    box-sizing: border-box;;
+                }
+            }
+        }
+    }
+}
+
+@keyframes accentGlow {
+    0%, 100% {
+        opacity: 0.65;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+.header-row::before {
+    animation: accentGlow 4s ease-in-out infinite;
+}
